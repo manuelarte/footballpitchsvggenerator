@@ -1,0 +1,45 @@
+:root {
+  color-scheme: light dark;
+  accent-color: light-dark(#166534, #4ade80);
+  scrollbar-color: light-dark(#768579, #6b7d6f) light-dark(#e9f0ea, #151e18);
+  --target-size: 24px;
+  --app-focus-ring: light-dark(#166534, #4ade80);
+  --app-border-subtle: light-dark(rgba(17, 26, 20, 0.14), rgba(237, 245, 239, 0.16));
+  --app-stage-bg: light-dark(#e9f0ea, #0f1712);
+  --app-stage-dot: light-dark(rgba(22, 101, 52, 0.14), rgba(74, 222, 128, 0.14));
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}
+
+html,
+body {
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+:where(a, code) {
+  overflow-wrap: anywhere;
+}
+
+:where(a:any-link, button, [role="button"], input, select, textarea):focus-visible {
+  outline: 2px solid var(--app-focus-ring);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
