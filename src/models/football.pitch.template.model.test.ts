@@ -44,8 +44,13 @@ describe('football pitch SVG', () => {
     const svg = renderPitch(120, 90)
     expect(svg).toContain('id="goal" transform="translate(41.34 -2)"')
     expect(svg).toContain('id="goal-frame" d="M 0 2 V 0 H 7.32 V 2"')
+    expect(svg).toContain('<circle cx="0" cy="2" r="0.05" fill="white"')
+    expect(svg).toContain('<circle cx="7.32" cy="2" r="0.05" fill="white"')
+    expect(svg).toContain('id="net" patternUnits="userSpaceOnUse" width="0.15" height="0.15"')
     expect(svg).toContain('patternUnits="userSpaceOnUse" width="1" height="12"')
     expect(svg).toContain('id="pitch-grass" width="100%" height="100%"')
+    expect(svg).toContain('id="grass-texture" patternUnits="userSpaceOnUse"')
+    expect(svg).toContain('id="pitch-texture" width="100%" height="100%"')
   })
 
   test('keeps the half-pitch crop at the halfway line', () => {
