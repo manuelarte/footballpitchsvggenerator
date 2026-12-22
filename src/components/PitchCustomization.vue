@@ -18,8 +18,6 @@
         <div class="meta-secondary tabular-nums">
           <span>Area: {{ pitchArea }} m²</span>
           <span aria-hidden="true">·</span>
-          <span>{{ visiblePercent }}% shown</span>
-          <span aria-hidden="true">·</span>
           <span>{{ viewBoxWidth }} × {{ viewBoxHeight }} viewBox</span>
         </div>
       </div>
@@ -56,12 +54,16 @@
 
     <div class="stage-wrapper">
       <div class="football-pitch-stage">
-        <img
-          :alt="pitchAltText"
-          class="pitch-image"
-          :src="`data:image/svg+xml;base64,${svgBase64}`"
-          :style="{ aspectRatio: `${viewBoxWidth} / ${viewBoxHeight}` }"
+        <div
+          class="pitch-canvas"
+          :style="{ aspectRatio: `${maxViewBoxWidth} / ${maxViewBoxHeight}` }"
         >
+          <img
+            :alt="pitchAltText"
+            class="pitch-image"
+            :src="`data:image/svg+xml;base64,${previewBase64}`"
+          >
+        </div>
       </div>
     </div>
   </v-card>
@@ -72,6 +74,7 @@
 
   import { computed, onBeforeUnmount, ref } from 'vue'
   import { FootballPitchTemplate } from '@/models/football.pitch.template.model'
+  import { MAX_PITCH_LENGTH, MAX_PITCH_WIDTH } from '@/models/football.pitch.variables.model'
 
   const props = defineProps<{
     vars: FootballPitchVariables
@@ -92,8 +95,8 @@
     return btoa(svgMarkup.value)
   })
 
-  const visiblePercent = computed((): number => {
-    return Math.round(props.vars.percentageShown * 100)
+  const previewBase64 = computed((): string => {
+    return btoa(template.applyPreview(props.vars))
   })
 
   const pitchArea = computed((): string => {
@@ -105,11 +108,14 @@
   })
 
   const viewBoxHeight = computed((): number => {
-    return Number((props.vars.percentageShown * (props.vars.length + 2 * props.vars.extraSpace)).toFixed(1))
+    return Number((props.vars.length + 2 * props.vars.extraSpace).toFixed(1))
   })
 
+  const maxViewBoxWidth = computed((): number => MAX_PITCH_WIDTH + 2 * props.vars.extraSpace)
+  const maxViewBoxHeight = computed((): number => MAX_PITCH_LENGTH + 2 * props.vars.extraSpace)
+
   const pitchAltText = computed((): string => {
-    return `Generated football pitch SVG, ${props.vars.length} meters long by ${props.vars.width} meters wide, ${visiblePercent.value}% visible`
+    return `Generated football pitch SVG, ${props.vars.length} meters long by ${props.vars.width} meters wide`
   })
 
   async function copySvg (): Promise<void> {
@@ -245,13 +251,18 @@
   }
 }
 
+.pitch-canvas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 100%;
+  max-inline-size: 100%;
+}
+
 .pitch-image {
   display: block;
-  max-inline-size: 100%;
-  max-block-size: 100%;
-  inline-size: auto;
+  inline-size: 100%;
   block-size: auto;
-  object-fit: contain;
   border-radius: 6px;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
 }

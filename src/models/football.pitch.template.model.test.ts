@@ -2,8 +2,8 @@ import { describe, expect, test } from 'vitest'
 import { FootballPitchTemplate } from '@/models/football.pitch.template.model'
 import { FootballPitchVariables } from '@/models/football.pitch.variables.model'
 
-function renderPitch (length: number, width: number, shown = 1): string {
-  return new FootballPitchTemplate().apply(new FootballPitchVariables(length, width, shown))
+function renderPitch (length: number, width: number): string {
+  return new FootballPitchTemplate().apply(new FootballPitchVariables(length, width))
 }
 
 describe('football pitch SVG', () => {
@@ -53,9 +53,20 @@ describe('football pitch SVG', () => {
     expect(svg).toContain('id="pitch-texture" width="100%" height="100%"')
   })
 
-  test('keeps the half-pitch crop at the halfway line', () => {
-    const svg = renderPitch(105, 68, 0.5)
-    expect(svg).toContain('viewBox="0 0 74 55.5"')
-    expect(svg).toContain('id="center-line" d="M 0 52.5 h 68"')
+  test.each([
+    [90, 45, '25.5', '18', '51', '96'],
+    [105, 68, '14', '10.5', '74', '111'],
+    [120, 90, '3', '3', '96', '126'],
+  ])('centers a full %s by %s pitch on fixed preview turf', (length, width, x, y, fieldWidth, fieldHeight) => {
+    const vars = new FootballPitchVariables(length, width)
+    const template = new FootballPitchTemplate()
+    const preview = template.applyPreview(vars)
+    const exported = template.apply(vars)
+
+    expect(preview).toContain('viewBox="0 0 96 126"')
+    expect(preview).toContain('<rect id="pitch-grass" width="100%" height="100%"')
+    expect(preview).toContain(`id="pitch-lines" fill="none" stroke="white" stroke-width="0.1" transform="translate(${x} ${y})"`)
+    expect(exported).toContain(`viewBox="0 0 ${fieldWidth} ${fieldHeight}"`)
+    expect(exported).toContain('id="pitch-lines" fill="none" stroke="white" stroke-width="0.1" transform="translate(3 3)"')
   })
 })

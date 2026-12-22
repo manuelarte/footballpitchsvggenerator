@@ -50,6 +50,8 @@ Once the build process is completed, your application will be ready for deployme
 Here is a list of all the available features:
 
 - Customize height/width based on [football pitch measurement][football-pitch-measurement]
+- Preview pitch dimensions at a consistent scale on a fixed turf canvas;
+  copied and downloaded SVGs contain the full pitch without the extra preview turf.
 - Pitch markings are drawn in meters: the center circle and penalty arcs have a
   9.15 m radius, and corner arcs have a 1 m radius. The 7.32 m wide goals are
   shown with a schematic 2 m depth; goal depth is not a fixed pitch marking.

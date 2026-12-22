@@ -1,8 +1,12 @@
-import type { FootballPitchVariables } from '@/models/football.pitch.variables.model'
+import { type FootballPitchVariables, MAX_PITCH_LENGTH, MAX_PITCH_WIDTH } from '@/models/football.pitch.variables.model'
 
 export class FootballPitchTemplate {
   apply (vars: FootballPitchVariables): string {
-    return templateSVG(vars.length, vars.width, vars.linesWidth, vars.extraSpace, vars.percentageShown)
+    return templateSVG(vars.length, vars.width, vars.linesWidth, vars.extraSpace)
+  }
+
+  applyPreview (vars: FootballPitchVariables): string {
+    return templateSVG(vars.length, vars.width, vars.linesWidth, vars.extraSpace, true)
   }
 }
 
@@ -11,8 +15,14 @@ function templateSVG (
   pitchWidth: number,
   lineWidth: number,
   extraSpace: number,
-  percentageShown: number,
+  preview = false,
 ): string {
+  const width = pitchWidth + 2 * extraSpace
+  const height = pitchLength + 2 * extraSpace
+  const canvasWidth = preview ? MAX_PITCH_WIDTH + 2 * extraSpace : width
+  const canvasHeight = preview ? MAX_PITCH_LENGTH + 2 * extraSpace : height
+  const offsetX = (canvasWidth - width) / 2
+  const offsetY = (canvasHeight - height) / 2
   const centerX = pitchWidth / 2
   const circleRadius = 9.15
   const penaltySpotDistance = 11
@@ -26,7 +36,7 @@ function templateSVG (
   role="img"
   aria-labelledby="title"
   preserveAspectRatio="xMidYMid meet"
-  viewBox="0 0 ${pitchWidth + 2 * extraSpace} ${percentageShown * (pitchLength + 2 * extraSpace)}">
+  viewBox="0 0 ${canvasWidth} ${canvasHeight}">
   <title id="title">Football pitch</title>
 
   <defs>
@@ -56,7 +66,7 @@ function templateSVG (
   <rect id="pitch-grass" width="100%" height="100%" fill="url(#grass)"/>
   <rect id="pitch-texture" width="100%" height="100%" fill="url(#grass-texture)"/>
 
-  <g id="pitch-lines" fill="none" stroke="white" stroke-width="${lineWidth}" transform="translate(${extraSpace} ${extraSpace})">
+  <g id="pitch-lines" fill="none" stroke="white" stroke-width="${lineWidth}" transform="translate(${extraSpace + offsetX} ${extraSpace + offsetY})">
     <path id="border" d="M 0 0 h ${pitchWidth} v ${pitchLength} h -${pitchWidth} Z"/>
     <path id="center-line" d="M 0 ${pitchLength / 2} h ${pitchWidth}"/>
     <circle id="center-circle" r="${circleRadius}" cx="${centerX}" cy="${pitchLength / 2}"/>

@@ -12,12 +12,10 @@
         <PitchControls
           :active-preset-id="activePresetId"
           :length="length"
-          :percentage-shown="percentageShown"
           :width="width"
           @preset-selected="onPresetSelected"
           @reset="onReset"
           @update:length="onLengthUpdate"
-          @update:percentage-shown="percentageShown = $event"
           @update:width="onWidthUpdate"
         />
       </aside>
@@ -35,14 +33,12 @@
 
   const length = ref<number>(DEFAULT_PITCH.length)
   const width = ref<number>(DEFAULT_PITCH.width)
-  const percentageShown = ref<number>(DEFAULT_PITCH.percentageShown)
   const activePresetId = ref<string | null>('fifa-standard')
 
   const variables = computed(() => {
     return new FootballPitchVariables(
       length.value,
       width.value,
-      percentageShown.value,
     )
   })
 
@@ -80,7 +76,6 @@
   function onReset (): void {
     length.value = DEFAULT_PITCH.length
     width.value = DEFAULT_PITCH.width
-    percentageShown.value = DEFAULT_PITCH.percentageShown
     activePresetId.value = 'fifa-standard'
   }
 </script>
