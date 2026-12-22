@@ -10,7 +10,6 @@ export interface PitchPreset {
 export const DEFAULT_PITCH = {
   length: 105,
   width: 68,
-  percentageShown: 0.8,
 } as const
 
 export const PITCH_PRESETS: readonly PitchPreset[] = [
