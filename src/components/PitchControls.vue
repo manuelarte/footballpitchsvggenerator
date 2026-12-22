@@ -282,7 +282,7 @@
         variant="tonal"
         @click="emit('reset')"
       >
-        Reset to FIFA Standard
+        Reset
       </v-btn>
     </div>
   </v-card>
